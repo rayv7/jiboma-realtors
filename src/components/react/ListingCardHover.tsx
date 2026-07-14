@@ -1,0 +1,39 @@
+interface ListingCardHoverProps {
+  bedrooms: number;
+  bathrooms: number;
+  sqm: number;
+  price: string;
+}
+
+export default function ListingCardHover({ bedrooms, bathrooms, sqm, price }: ListingCardHoverProps) {
+  return (
+    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0F1B2B]/90 via-[#0F1B2B]/40 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
+        <div className="glass-card rounded-xl p-3 md:p-4 flex items-center justify-between">
+          <div className="flex gap-4 text-[#F8F6F0] text-xs md:text-sm">
+            <span className="flex items-center gap-1">
+              <svg className="w-4 h-4 text-[#C9A84C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              {bedrooms} Beds
+            </span>
+            <span className="flex items-center gap-1">
+              <svg className="w-4 h-4 text-[#C9A84C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              {bathrooms} Baths
+            </span>
+            <span className="flex items-center gap-1">
+              <svg className="w-4 h-4 text-[#C9A84C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              {sqm} sqm
+            </span>
+          </div>
+          <span className="text-[#C9A84C] font-semibold text-sm whitespace-nowrap">{price}</span>
+        </div>
+      </div>
+    </div>
+  );
+}

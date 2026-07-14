@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { breadcrumbSchema } from "../../lib/schema";
+import listings from "../../data/listings.json";
+
+const locations = [...new Set(listings.map((l) => l.city))];
+const propertyTypes = [...new Set(listings.map((l) => l.propertyType))];
+
+const locationParam = Astro.url.searchParams.get("location");
+const typeParam = Astro.url.searchParams.get("type");
+const priceParam = Astro.url.searchParams.get("price");
+
+let filtered = [...listings];
+
+if (locationParam) {
+  filtered = filtered.filter((l) => l.city === locationParam);
+}
+if (typeParam) {
+  filtered = filtered.filter((l) => l.propertyType === typeParam);
+}
+if (priceParam) {
+  const priceRanges: Record<string, { min: number; max: number }> = {
+    "Under KES 10M": { min: 0, max: 10000000 },
+    "KES 10M - 25M": { min: 10000000, max: 25000000 },
+    "KES 25M - 50M": { min: 25000000, max: 50000000 },
+    "KES 50M - 100M": { min: 50000000, max: 100000000 },
+    "Over KES 100M": { min: 100000000, max: Infinity },
+  };
+  const range = priceRanges[priceParam];
+  if (range) {
+    filtered = filtered.filter((l) => l.price >= range.min && l.price < range.max);
+  }
+}
+
+const pageSize = 6;
+const page = parseInt(Astro.url.searchParams.get("page") || "1");
+const totalPages = Math.ceil(filtered.length / pageSize);
+const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+const schema = breadcrumbSchema([
+  { name: "Home", url: "https://jibomarealtors.co.ke/" },
+  { name: "Property Listings", url: "https://jibomarealtors.co.ke/listings" },
+]);
+---
+
+<BaseLayout
+  title="Property for Sale in Nairobi & Mombasa | Jiboma Realtors"
+  description="Browse premium properties for sale and rent across Nairobi and Mombasa. Find luxury villas, modern apartments, and commercial spaces. Jiboma Realtors."
+  canonical="/listings"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="bg-[#0F1B2B] pt-28 pb-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl font-bold mb-2">Property Listings</h1>
+      <p class="text-[#F8F6F0]/60">{filtered.length} properties found</p>
+    </div>
+  </section>
+
+  <section class="py-10 px-4 max-w-7xl mx-auto">
+    <form method="GET" class="flex flex-wrap gap-4 mb-10">
+      <select name="location" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+        <option value="">All Locations</option>
+        {locations.map((loc) => (
+          <option key={loc} value={loc} selected={locationParam === loc}>{loc}</option>
+        ))}
+      </select>
+      <select name="type" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+        <option value="">All Types</option>
+        {propertyTypes.map((pt) => (
+          <option key={pt} value={pt} selected={typeParam === pt}>{pt}</option>
+        ))}
+      </select>
+      <select name="price" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+        <option value="">All Prices</option>
+        <option value="Under KES 10M" selected={priceParam === "Under KES 10M"}>Under KES 10M</option>
+        <option value="KES 10M - 25M" selected={priceParam === "KES 10M - 25M"}>KES 10M - 25M</option>
+        <option value="KES 25M - 50M" selected={priceParam === "KES 25M - 50M"}>KES 25M - 50M</option>
+        <option value="KES 50M - 100M" selected={priceParam === "KES 50M - 100M"}>KES 50M - 100M</option>
+        <option value="Over KES 100M" selected={priceParam === "Over KES 100M"}>Over KES 100M</option>
+      </select>
+      <button type="submit" class="px-6 py-3 bg-[#C9A84C] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#E0C872] transition-colors text-sm">Filter</button>
+      <a href="/listings" class="px-6 py-3 bg-[#EDE9DF] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#D5CFC0] transition-colors text-sm">Clear</a>
+    </form>
+
+    {paginated.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {paginated.map((listing) => (
+          <a
+            href={`/listings/${listing.slug}`}
+            class="group block rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-xl transition-all duration-300"
+          >
+            <div class="relative h-56 bg-gradient-to-br from-[#0F1B2B] to-[#1A2A3E] flex items-center justify-center">
+              <span class="text-[#C9A84C] font-serif text-lg font-semibold opacity-50">
+                {listing.neighborhood}, {listing.city}
+              </span>
+            </div>
+            <div class="p-4">
+              <h2 class="font-serif text-lg font-semibold text-[#0F1B2B] mb-1 group-hover:text-[#C9A84C] transition-colors">
+                {listing.title}
+              </h2>
+              <p class="text-[#4A4A5A] text-sm mb-3">{listing.neighborhood}, {listing.city}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-[#C9A84C] font-bold">KES {listing.price.toLocaleString("en-KE")}</span>
+                <span class="text-xs text-[#4A4A5A]">
+                  {listing.bedrooms > 0 ? `${listing.bedrooms} bed` : "Commercial"} &middot; {listing.bathrooms} bath &middot; {listing.sqm} sqm
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-20">
+        <p class="text-[#4A4A5A] text-lg">No properties match your criteria.</p>
+        <a href="/listings" class="mt-4 inline-block text-[#C9A84C] font-semibold hover:underline">Clear all filters</a>
+      </div>
+    )}
+
+    {totalPages > 1 && (
+      <nav class="mt-12 flex justify-center gap-2" aria-label="Pagination">
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+          const params = new URLSearchParams(Astro.url.searchParams);
+          params.set("page", String(p));
+          return (
+            <a
+              key={p}
+              href={`/listings?${params.toString()}`}
+              class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                p === page
+                  ? "bg-[#C9A84C] text-[#0F1B2B]"
+                  : "bg-white text-[#0F1B2B] hover:bg-[#EDE9DF]"
+              }`}
+            >
+              {p}
+            </a>
+          );
+        })}
+      </nav>
+    )}
+  </section>
+</BaseLayout>

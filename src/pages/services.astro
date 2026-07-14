@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { breadcrumbSchema } from "../lib/schema";
+
+const schema = breadcrumbSchema([
+  { name: "Home", url: "https://jibomarealtors.co.ke/" },
+  { name: "Services", url: "https://jibomarealtors.co.ke/services" },
+]);
+
+const services = [
+  {
+    title: "Property Valuation",
+    description: "Get accurate, market-driven property valuations from our certified valuers. Whether you're buying, selling, or refinancing, our comprehensive valuation reports give you confidence in every decision.",
+    features: ["Certified valuation reports", "Market comparables analysis", "Investment-grade assessments", "Insurance valuations"],
+    icon: "chart",
+  },
+  {
+    title: "Buying Properties",
+    description: "Find your dream home or investment property with expert guidance. From property search to negotiation and closing, our agents support you through every step of the buying process.",
+    features: ["Personalised property search", "Viewing arrangements", "Price negotiation", "Due diligence support"],
+    icon: "home",
+  },
+  {
+    title: "Selling Properties",
+    description: "Sell your property quickly and at the best price. Our marketing expertise, extensive network, and strategic pricing ensure maximum exposure and qualified buyers.",
+    features: ["Professional property marketing", "Staging and photography", "Open house events", "Sales negotiation"],
+    icon: "sell",
+  },
+  {
+    title: "Rentals & Leasing",
+    description: "Find quality tenants or the perfect rental property. Our rental management services connect landlords with vetted tenants and help renters find their ideal home.",
+    features: ["Tenant screening", "Lease agreement preparation", "Rent collection", "Property management"],
+    icon: "rent",
+  },
+];
+---
+
+<BaseLayout
+  title="Real Estate Services in Kenya | Jiboma Realtors"
+  description="Jiboma Realtors offers property valuation, buying, selling, and rental services across Nairobi and Mombasa. Expert real estate services in Kenya."
+  canonical="/services"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="bg-[#0F1B2B] pt-28 pb-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Our Services</h1>
+      <p class="text-[#F8F6F0]/60 text-lg max-w-2xl">Comprehensive real estate solutions across Kenya</p>
+    </div>
+  </section>
+
+  <section class="py-16 px-4 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {services.map((service) => (
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-[#C9A84C]/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-[#C9A84C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {service.icon === "chart" && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
+              {service.icon === "home" && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />}
+              {service.icon === "sell" && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />}
+              {service.icon === "rent" && <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />}
+            </svg>
+          </div>
+          <h2 class="text-[#0F1B2B] font-serif text-xl font-bold mb-3">{service.title}</h2>
+          <p class="text-[#4A4A5A] text-sm leading-relaxed mb-5">{service.description}</p>
+          <ul class="space-y-2">
+            {service.features.map((f) => (
+              <li class="flex items-center gap-2 text-sm text-[#4A4A5A]">
+                <svg class="w-4 h-4 text-[#C9A84C] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/contact"
+            class="mt-6 inline-block text-[#C9A84C] font-semibold text-sm hover:underline"
+          >
+            Get in Touch &rarr;
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

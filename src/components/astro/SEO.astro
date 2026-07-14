@@ -1,0 +1,36 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const { title, description, canonical, ogImage, ogType = "website" } = Astro.props;
+const siteUrl = "https://jibomarealtors.co.ke";
+const pageUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+const ogImg = ogImage || `${siteUrl}/og-default.jpg`;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={pageUrl} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={ogImg} />
+<meta property="og:site_name" content="Jiboma Realtors" />
+<meta property="og:locale" content="en_KE" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImg} />
+
+<meta name="geo.region" content="KE" />
+<meta name="geo.placename" content="Nairobi" />
+<meta name="geo.position" content="-1.2921;36.8219" />
+<meta name="ICBM" content="-1.2921, 36.8219" />

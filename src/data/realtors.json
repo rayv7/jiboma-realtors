@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "Grace Akinyi",
+    "role": "Managing Director & Lead Agent",
+    "photo": "",
+    "bio": "With over 15 years of experience in Nairobi's premium real estate market, Grace leads Jiboma Realtors with a passion for connecting families with their dream homes. She specializes in high-end residential properties in Karen, Gigiri, and Westlands.",
+    "contact": {
+      "phone": "+254 XXX XXX XXX",
+      "email": "grace@jibomarealtors.co.ke"
+    }
+  },
+  {
+    "id": 2,
+    "name": "James Mwangi",
+    "role": "Senior Property Consultant",
+    "photo": "",
+    "bio": "James brings a decade of experience in both residential and commercial real estate. He is the go-to expert for Mombasa's coastal properties, from beachfront villas in Nyali to investment properties in Bamburi.",
+    "contact": {
+      "phone": "+254 XXX XXX XXX",
+      "email": "james@jibomarealtors.co.ke"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Faith Wanjiku",
+    "role": "Head of Property Valuations",
+    "photo": "",
+    "bio": "Faith is a certified property valuer with a sharp eye for market trends. She ensures every Jiboma Realtors valuation is accurate, comprehensive, and backed by data. She also advises buyers and sellers on pricing strategy.",
+    "contact": {
+      "phone": "+254 XXX XXX XXX",
+      "email": "faith@jibomarealtors.co.ke"
+    }
+  },
+  {
+    "id": 4,
+    "name": "David Ochieng",
+    "role": "Rentals & Leasing Manager",
+    "photo": "",
+    "bio": "David manages Jiboma's extensive rental portfolio across Nairobi and Mombasa. His deep knowledge of neighborhood dynamics helps tenants find the perfect home and landlords secure reliable, long-term tenants.",
+    "contact": {
+      "phone": "+254 XXX XXX XXX",
+      "email": "david@jibomarealtors.co.ke"
+    }
+  }
+]

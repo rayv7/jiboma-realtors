@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { generatePlaceholderImage } from "../../lib/utils";
+import { breadcrumbSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  const listings = (await import("../../data/listings.json")).default;
+  return listings.map((listing) => ({
+    params: { slug: listing.slug },
+    props: { listing },
+  }));
+}
+
+const { listing } = Astro.props;
+const schema = breadcrumbSchema([
+  { name: "Home", url: "https://jibomarealtors.co.ke/" },
+  { name: "Listings", url: "https://jibomarealtors.co.ke/listings" },
+  { name: listing.title, url: `https://jibomarealtors.co.ke/listings/${listing.slug}` },
+]);
+const listingSchema = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateListing",
+  name: listing.title,
+  url: `https://jibomarealtors.co.ke/listings/${listing.slug}`,
+  description: listing.description,
+  numberOfRooms: listing.bedrooms,
+  numberOfBathroomsTotal: listing.bathrooms,
+  floorSize: { "@type": "QuantitativeValue", value: listing.sqm, unitCode: "MTK" },
+  offers: { "@type": "Offer", price: listing.price, priceCurrency: "KES", availability: "https://schema.org/InStock" },
+  address: { "@type": "PostalAddress", addressLocality: listing.city, addressRegion: listing.neighborhood, addressCountry: "KE" },
+};
+---
+
+<BaseLayout
+  title={`${listing.title} | Jiboma Realtors`}
+  description={listing.description.slice(0, 160)}
+  canonical={`/listings/${listing.slug}`}
+  ogType="website"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(listingSchema)} />
+
+  <!-- Breadcrumbs -->
+  <nav class="bg-[#F8F6F0] pt-24 pb-2 px-4 max-w-7xl mx-auto" aria-label="Breadcrumb">
+    <ol class="flex items-center gap-2 text-sm text-[#4A4A5A]">
+      <li><a href="/" class="hover:text-[#C9A84C]">Home</a></li>
+      <li>/</li>
+      <li><a href="/listings" class="hover:text-[#C9A84C]">Listings</a></li>
+      <li>/</li>
+      <li class="text-[#0F1B2B] font-medium">{listing.title}</li>
+    </ol>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative h-[50vh] md:h-[60vh] bg-gradient-to-br from-[#0F1B2B] to-[#243852] flex items-end">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0F1B2B]/80 via-transparent to-transparent" />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 pb-10 w-full">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <p class="text-[#C9A84C] text-sm font-semibold mb-1">{listing.neighborhood}, {listing.city}</p>
+          <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl lg:text-5xl font-bold">{listing.title}</h1>
+        </div>
+        <div class="text-right">
+          <p class="text-[#C9A84C] text-2xl md:text-3xl font-bold">KES {listing.price.toLocaleString("en-KE")}</p>
+          <p class="text-[#F8F6F0]/70 text-sm">For Sale</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section class="py-12 px-4 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <h2 class="text-[#0F1B2B] font-serif text-2xl font-bold mb-4">About This Property</h2>
+        <p class="text-[#4A4A5A] leading-relaxed mb-8">{listing.description}</p>
+
+        <div class="grid grid-cols-3 gap-6 p-6 bg-white rounded-2xl shadow-sm">
+          <div class="text-center">
+            <p class="text-2xl font-bold text-[#0F1B2B]">{listing.bedrooms || "-"}</p>
+            <p class="text-sm text-[#4A4A5A]">Bedrooms</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-[#0F1B2B]">{listing.bathrooms}</p>
+            <p class="text-sm text-[#4A4A5A]">Bathrooms</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-[#0F1B2B]">{listing.sqm}</p>
+            <p class="text-sm text-[#4A4A5A]">Sq. Meters</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl p-6 shadow-sm sticky top-24">
+          <h3 class="font-serif text-lg font-bold text-[#0F1B2B] mb-4">Interested in This Property?</h3>
+          <p class="text-sm text-[#4A4A5A] mb-6">Contact us to schedule a viewing or get more information.</p>
+          <a
+            href="/contact"
+            class="block w-full text-center px-6 py-3 bg-[#C9A84C] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#E0C872] transition-colors mb-3"
+          >
+            Schedule a Viewing
+          </a>
+          <a
+            href="https://wa.me/254XXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full text-center px-6 py-3 bg-[#0F1B2B] text-[#F8F6F0] font-semibold rounded-lg hover:bg-[#1A2A3E] transition-colors"
+          >
+            Inquire via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

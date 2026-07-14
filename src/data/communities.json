@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Nairobi",
+    "slug": "nairobi",
+    "city": "Nairobi",
+    "heroImage": "",
+    "description": "Nairobi, Kenya's vibrant capital city, offers a dynamic real estate market with something for every buyer. From the leafy suburbs of Karen and Gigiri to the bustling commercial hubs of Westlands and Kilimani, Nairobi combines urban convenience with natural beauty. The city is home to Nairobi National Park,世界-class restaurants, international schools, and a thriving business community. Whether you are looking for a family home, a luxury apartment, or a commercial investment, Nairobi's diverse neighborhoods offer exceptional opportunities.",
+    "listingIds": [1, 2, 3, 4, 8],
+    "highlights": [
+      "International schools and universities",
+      "World-class healthcare facilities",
+      "Thriving business and financial district",
+      "Nairobi National Park and green spaces",
+      "Modern shopping malls and entertainment"
+    ]
+  },
+  {
+    "name": "Mombasa",
+    "slug": "mombasa",
+    "city": "Mombasa",
+    "heroImage": "",
+    "description": "Mombasa, Kenya's coastal gem, offers a unique blend of tropical beach living and urban convenience. As the country's second-largest city and primary port, Mombasa has a rich Swahili heritage and a growing real estate market. Neighborhoods like Nyali offer premium beachfront properties, while Bamburi and the Island provide more accessible options. The city is famous for its white sand beaches, historic Old Town, and relaxed coastal lifestyle. Mombasa is ideal for holiday homes, retirement properties, and investment in the growing tourism and hospitality sector.",
+    "listingIds": [5, 6, 7],
+    "highlights": [
+      "Pristine white sand beaches",
+      "Rich Swahili culture and history",
+      "Growing tourism and hospitality industry",
+      "Mombasa Port and economic hub",
+      "Warm tropical climate year-round"
+    ]
+  }
+]
