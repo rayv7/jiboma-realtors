@@ -7,7 +7,7 @@ export default function MobileNav() {
     <div class="lg:hidden">
       <button
         onClick={() => setOpen(!open)}
-        class="p-2 text-[#F8F6F0] hover:text-[#C9A84C] transition-colors"
+        class="p-2 text-[#1A2332] hover:text-[#4A4A5A] transition-colors"
         aria-label="Toggle navigation menu"
       >
         <svg
@@ -36,7 +36,7 @@ export default function MobileNav() {
 
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-[#0F1B2B]/95 backdrop-blur-md"
+          className="fixed inset-0 z-40 bg-[#1A2332]/98 backdrop-blur-md"
           onClick={() => setOpen(false)}
         >
           <div
@@ -45,49 +45,49 @@ export default function MobileNav() {
           >
             <a
               href="/"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
               onClick={() => setOpen(false)}
             >
               Home
             </a>
             <a
               href="/listings"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
               onClick={() => setOpen(false)}
             >
-              Listings
+              Property Listings
+            </a>
+            <a
+              href="/about"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
+              onClick={() => setOpen(false)}
+            >
+              About Us
             </a>
             <a
               href="/communities"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
               onClick={() => setOpen(false)}
             >
               Communities
             </a>
             <a
               href="/services"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
               onClick={() => setOpen(false)}
             >
               Services
             </a>
             <a
-              href="/about"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
-              onClick={() => setOpen(false)}
-            >
-              About
-            </a>
-            <a
               href="/blog"
-              className="text-[#F8F6F0] text-xl font-serif hover:text-[#C9A84C] transition-colors"
+              className="text-white text-xl font-serif hover:text-[#D9C9A8] transition-colors"
               onClick={() => setOpen(false)}
             >
               Blog
             </a>
             <a
               href="/contact"
-              className="mt-4 px-8 py-3 bg-[#C9A84C] text-[#0F1B2B] font-semibold rounded-lg text-lg"
+              className="mt-4 px-8 py-3 bg-white text-[#1A2332] font-semibold rounded-lg text-lg"
               onClick={() => setOpen(false)}
             >
               Contact Us

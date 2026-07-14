@@ -16,17 +16,17 @@ const schema = breadcrumbSchema([
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <section class="bg-[#0F1B2B] pt-28 pb-16">
+  <section class="bg-[#1A2332] pt-28 pb-16">
     <div class="max-w-7xl mx-auto px-4">
-      <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">About Jiboma Realtors</h1>
-      <p class="text-[#F8F6F0]/60 text-lg max-w-2xl">Kenya's trusted name in premium real estate</p>
+      <h1 class="text-white font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">About Jiboma Realtors</h1>
+      <p class="text-white/60 text-lg max-w-2xl">Kenya's trusted name in premium real estate</p>
     </div>
   </section>
 
   <section class="py-16 px-4 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
       <div>
-        <h2 class="text-[#0F1B2B] font-serif text-2xl md:text-3xl font-bold mb-4">Our Story</h2>
+        <h2 class="text-[#1A2332] font-serif text-2xl md:text-3xl font-bold mb-4">Our Story</h2>
         <p class="text-[#4A4A5A] leading-relaxed mb-4">
           Founded in 2015, Jiboma Realtors has grown from a small boutique agency into one of Kenya's most respected real estate firms. Our name, "Jiboma," reflects our commitment to building dreams — one property at a time.
         </p>
@@ -37,33 +37,33 @@ const schema = breadcrumbSchema([
           Our team of experienced agents brings decades of combined knowledge in property valuation, sales, rentals, and investment advisory. We pride ourselves on personalised service, transparent transactions, and deep local market insights.
         </p>
       </div>
-      <div class="bg-gradient-to-br from-[#0F1B2B] to-[#243852] rounded-2xl h-80 flex items-center justify-center">
-        <span class="text-[#C9A84C] font-serif text-2xl font-semibold opacity-50">Jiboma Realtors</span>
+      <div class="bg-gradient-to-br from-[#1A2332] to-[#243044] rounded-2xl h-80 flex items-center justify-center">
+        <span class="text-[#D9C9A8] font-serif text-2xl font-semibold opacity-50">Jiboma Realtors</span>
       </div>
     </div>
 
     <div class="mb-16">
-      <h2 class="text-[#0F1B2B] font-serif text-2xl md:text-3xl font-bold mb-4 text-center">Our Mission</h2>
+      <h2 class="text-[#1A2332] font-serif text-2xl md:text-3xl font-bold mb-4 text-center">Our Mission</h2>
       <p class="text-[#4A4A5A] text-center max-w-3xl mx-auto text-lg leading-relaxed">
         To provide exceptional real estate services that exceed expectations, combining deep local knowledge with global best practices. We are committed to transparency, integrity, and delivering value to every client we serve.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[#0F1B2B] font-serif text-2xl md:text-3xl font-bold mb-8 text-center">Meet Our Team</h2>
+      <h2 class="text-[#1A2332] font-serif text-2xl md:text-3xl font-bold mb-8 text-center">Meet Our Team</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {realtors.map((realtor) => (
           <div class="bg-white rounded-2xl overflow-hidden shadow-lg">
-            <div class="h-48 bg-gradient-to-br from-[#0F1B2B] to-[#1A2A3E] flex items-center justify-center">
-              <div class="w-16 h-16 rounded-full bg-[#C9A84C]/20 flex items-center justify-center">
-                <span class="text-[#C9A84C] font-serif text-xl font-bold">
+            <div class="h-48 bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-[#D9C9A8]/20 flex items-center justify-center">
+                <span class="text-[#D9C9A8] font-serif text-xl font-bold">
                   {realtor.name.split(" ").map(n => n[0]).join("")}
                 </span>
               </div>
             </div>
             <div class="p-5">
-              <h3 class="font-serif text-lg font-semibold text-[#0F1B2B]">{realtor.name}</h3>
-              <p class="text-[#C9A84C] text-sm font-medium mb-2">{realtor.role}</p>
+              <h3 class="font-serif text-lg font-semibold text-[#1A2332]">{realtor.name}</h3>
+              <p class="text-[#D9C9A8] text-sm font-medium mb-2">{realtor.role}</p>
               <p class="text-[#4A4A5A] text-sm leading-relaxed">{realtor.bio}</p>
             </div>
           </div>

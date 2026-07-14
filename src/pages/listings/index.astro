@@ -50,28 +50,28 @@ const schema = breadcrumbSchema([
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <section class="bg-[#0F1B2B] pt-28 pb-12">
+  <section class="bg-[#1A2332] pt-28 pb-12">
     <div class="max-w-7xl mx-auto px-4">
-      <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl font-bold mb-2">Property Listings</h1>
-      <p class="text-[#F8F6F0]/60">{filtered.length} properties found</p>
+      <h1 class="text-white font-serif text-3xl md:text-4xl font-bold mb-2">Property Listings</h1>
+      <p class="text-white/60">{filtered.length} properties found</p>
     </div>
   </section>
 
   <section class="py-10 px-4 max-w-7xl mx-auto">
     <form method="GET" class="flex flex-wrap gap-4 mb-10">
-      <select name="location" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+      <select name="location" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9C9A8]">
         <option value="">All Locations</option>
         {locations.map((loc) => (
           <option key={loc} value={loc} selected={locationParam === loc}>{loc}</option>
         ))}
       </select>
-      <select name="type" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+      <select name="type" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9C9A8]">
         <option value="">All Types</option>
         {propertyTypes.map((pt) => (
           <option key={pt} value={pt} selected={typeParam === pt}>{pt}</option>
         ))}
       </select>
-      <select name="price" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A84C]">
+      <select name="price" class="px-4 py-3 rounded-lg bg-white border border-[#EDE9DF] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9C9A8]">
         <option value="">All Prices</option>
         <option value="Under KES 10M" selected={priceParam === "Under KES 10M"}>Under KES 10M</option>
         <option value="KES 10M - 25M" selected={priceParam === "KES 10M - 25M"}>KES 10M - 25M</option>
@@ -79,8 +79,8 @@ const schema = breadcrumbSchema([
         <option value="KES 50M - 100M" selected={priceParam === "KES 50M - 100M"}>KES 50M - 100M</option>
         <option value="Over KES 100M" selected={priceParam === "Over KES 100M"}>Over KES 100M</option>
       </select>
-      <button type="submit" class="px-6 py-3 bg-[#C9A84C] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#E0C872] transition-colors text-sm">Filter</button>
-      <a href="/listings" class="px-6 py-3 bg-[#EDE9DF] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#D5CFC0] transition-colors text-sm">Clear</a>
+      <button type="submit" class="px-6 py-3 bg-[#1A2332] text-white font-semibold rounded-lg hover:bg-[#243044] transition-colors text-sm">Filter</button>
+      <a href="/listings" class="px-6 py-3 bg-[#EDE9DF] text-[#1A2332] font-semibold rounded-lg hover:bg-[#D5CFC0] transition-colors text-sm">Clear</a>
     </form>
 
     {paginated.length > 0 ? (
@@ -88,24 +88,35 @@ const schema = breadcrumbSchema([
         {paginated.map((listing) => (
           <a
             href={`/listings/${listing.slug}`}
-            class="group block rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-xl transition-all duration-300"
+            class="group block rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300"
           >
-            <div class="relative h-56 bg-gradient-to-br from-[#0F1B2B] to-[#1A2A3E] flex items-center justify-center">
-              <span class="text-[#C9A84C] font-serif text-lg font-semibold opacity-50">
+            <div class="relative h-56 bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
+              <span class="text-white/30 font-serif text-lg font-semibold">
                 {listing.neighborhood}, {listing.city}
               </span>
             </div>
             <div class="p-4">
-              <h2 class="font-serif text-lg font-semibold text-[#0F1B2B] mb-1 group-hover:text-[#C9A84C] transition-colors">
+              <h2 class="font-serif text-base font-semibold text-[#1A2332] mb-1 group-hover:text-[#243044] transition-colors">
                 {listing.title}
               </h2>
-              <p class="text-[#4A4A5A] text-sm mb-3">{listing.neighborhood}, {listing.city}</p>
-              <div class="flex items-center justify-between">
-                <span class="text-[#C9A84C] font-bold">KES {listing.price.toLocaleString("en-KE")}</span>
-                <span class="text-xs text-[#4A4A5A]">
-                  {listing.bedrooms > 0 ? `${listing.bedrooms} bed` : "Commercial"} &middot; {listing.bathrooms} bath &middot; {listing.sqm} sqm
+              <p class="text-[#4A4A5A] text-xs mb-3">{listing.neighborhood}, {listing.city}</p>
+              <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                  {listing.bedrooms > 0 ? `${listing.bedrooms}` : "-"}
+                </span>
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  {listing.bathrooms}
+                </span>
+                <span class="flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                  {listing.sqm}
                 </span>
               </div>
+              <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">
+                KES {listing.price.toLocaleString("en-KE")}
+              </span>
             </div>
           </a>
         ))}
@@ -113,7 +124,7 @@ const schema = breadcrumbSchema([
     ) : (
       <div class="text-center py-20">
         <p class="text-[#4A4A5A] text-lg">No properties match your criteria.</p>
-        <a href="/listings" class="mt-4 inline-block text-[#C9A84C] font-semibold hover:underline">Clear all filters</a>
+        <a href="/listings" class="mt-4 inline-block text-[#D9C9A8] font-semibold hover:underline">Clear all filters</a>
       </div>
     )}
 
@@ -128,8 +139,8 @@ const schema = breadcrumbSchema([
               href={`/listings?${params.toString()}`}
               class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 p === page
-                  ? "bg-[#C9A84C] text-[#0F1B2B]"
-                  : "bg-white text-[#0F1B2B] hover:bg-[#EDE9DF]"
+                  ? "bg-[#1A2332] text-white"
+                  : "bg-white text-[#1A2332] hover:bg-[#EDE9DF]"
               }`}
             >
               {p}

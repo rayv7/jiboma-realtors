@@ -2,55 +2,29 @@
 import MobileNav from "../react/MobileNav.tsx";
 ---
 
-<header
-  id="navbar"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
->
+<header class="bg-[#F7F5F1] border-b border-[#EDE9DF] sticky top-0 z-50">
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
-    <a
-      href="/"
-      class="flex items-center gap-2 text-[#C9A84C] font-serif text-xl font-bold tracking-wide"
-    >
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" class="shrink-0">
-        <rect width="32" height="32" rx="6" fill="#C9A84C"/>
-        <path d="M16 6L8 12v10h4v-6h8v6h4V12L16 6z" fill="#0F1B2B"/>
-      </svg>
-      Jiboma Realtors
+    <a href="/" class="flex flex-col items-start">
+      <span class="text-[#1A2332] font-serif text-xl font-bold tracking-wide leading-tight">JIBOMA</span>
+      <span class="text-[#4A4A5A] text-[10px] font-sans tracking-[0.2em] uppercase leading-tight">Realtors</span>
     </a>
 
-    <div class="hidden lg:flex items-center gap-8">
-      <a href="/" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">Home</a>
-      <a href="/listings" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">Listings</a>
-      <a href="/communities" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">Communities</a>
-      <a href="/services" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">Services</a>
-      <a href="/about" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">About</a>
-      <a href="/blog" class="text-sm font-medium text-[#F8F6F0] hover:text-[#C9A84C] transition-colors">Blog</a>
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="/" class="px-4 py-2 text-sm font-medium text-[#1A2332] bg-[#D9C9A8] rounded-lg transition-colors">Home</a>
+      <a href="/listings" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Property Listings</a>
+      <a href="/about" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">About Us</a>
+      <a href="/communities" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Communities</a>
+      <a href="/services" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Services</a>
+      <a href="/blog" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Blog</a>
+      <a href="/contact" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Contact Us</a>
       <a
         href="/contact"
-        class="ml-2 px-5 py-2 bg-[#C9A84C] text-[#0F1B2B] text-sm font-semibold rounded-lg hover:bg-[#E0C872] transition-colors"
+        class="ml-4 px-5 py-2.5 bg-[#1A2332] text-white text-sm font-semibold rounded-lg hover:bg-[#243044] transition-colors"
       >
-        Contact Us
+        Request Valuation
       </a>
     </div>
 
     <MobileNav client:visible />
   </nav>
 </header>
-
-<script>
-  const navbar = document.getElementById("navbar");
-  let isScrolled = false;
-
-  window.addEventListener("scroll", () => {
-    const scrollY = window.scrollY;
-    if (scrollY > 60 && !isScrolled) {
-      isScrolled = true;
-      navbar.classList.add("glass-dark");
-      navbar.classList.remove("bg-transparent");
-    } else if (scrollY <= 60 && isScrolled) {
-      isScrolled = false;
-      navbar.classList.remove("glass-dark");
-      navbar.classList.add("bg-transparent");
-    }
-  });
-</script>

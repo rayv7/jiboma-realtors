@@ -20,50 +20,47 @@ export default function SearchBar({ locations, propertyTypes, priceRanges }: Sea
   };
 
   return (
-    <div className="glass rounded-2xl p-6 md:p-8 shadow-2xl w-full max-w-4xl mx-auto">
-      <h2 className="text-[#F8F6F0] font-serif text-xl md:text-2xl font-semibold mb-6 text-center">
-        Find Your Perfect Property
-      </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="glass-search rounded-2xl p-5 md:p-6 w-full max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <select
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg bg-[#F8F6F0]/10 text-[#F8F6F0] border border-[#F8F6F0]/20 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-sm appearance-none cursor-pointer"
+          className="w-full px-4 py-3 rounded-lg bg-white text-[#1A2332] border border-[#EDE9DF] focus:outline-none focus:ring-2 focus:ring-[#D9C9A8] text-sm appearance-none cursor-pointer"
           aria-label="Location"
         >
-          <option value="" className="text-[#1A1A2E]">Location</option>
+          <option value="">Location</option>
           {locations.map((loc) => (
-            <option key={loc} value={loc} className="text-[#1A1A2E]">{loc}</option>
+            <option key={loc} value={loc}>{loc}</option>
           ))}
         </select>
 
         <select
           value={type}
           onChange={(e) => setType(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg bg-[#F8F6F0]/10 text-[#F8F6F0] border border-[#F8F6F0]/20 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-sm appearance-none cursor-pointer"
+          className="w-full px-4 py-3 rounded-lg bg-white text-[#1A2332] border border-[#EDE9DF] focus:outline-none focus:ring-2 focus:ring-[#D9C9A8] text-sm appearance-none cursor-pointer"
           aria-label="Property Type"
         >
-          <option value="" className="text-[#1A1A2E]">Property Type</option>
+          <option value="">Property Type</option>
           {propertyTypes.map((pt) => (
-            <option key={pt} value={pt} className="text-[#1A1A2E]">{pt}</option>
+            <option key={pt} value={pt}>{pt}</option>
           ))}
         </select>
 
         <select
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg bg-[#F8F6F0]/10 text-[#F8F6F0] border border-[#F8F6F0]/20 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-sm appearance-none cursor-pointer"
+          className="w-full px-4 py-3 rounded-lg bg-white text-[#1A2332] border border-[#EDE9DF] focus:outline-none focus:ring-2 focus:ring-[#D9C9A8] text-sm appearance-none cursor-pointer"
           aria-label="Price Range"
         >
-          <option value="" className="text-[#1A1A2E]">Price Range</option>
+          <option value="">Price Range</option>
           {priceRanges.map((pr) => (
-            <option key={pr.label} value={pr.label} className="text-[#1A1A2E]">{pr.label}</option>
+            <option key={pr.label} value={pr.label}>{pr.label}</option>
           ))}
         </select>
 
         <button
           onClick={handleSearch}
-          className="w-full px-6 py-3 bg-[#C9A84C] text-[#0F1B2B] font-semibold rounded-lg hover:bg-[#E0C872] transition-colors text-sm"
+          className="w-full px-6 py-3 bg-[#1A2332] text-white font-semibold rounded-lg hover:bg-[#243044] transition-colors text-sm"
         >
           Find Properties
         </button>

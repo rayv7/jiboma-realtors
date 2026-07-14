@@ -31,30 +31,30 @@ const bizSchema = office ? localBusinessSchema(office) : null;
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   {bizSchema && <script type="application/ld+json" set:html={JSON.stringify(bizSchema)} />}
 
-  <section class="bg-gradient-to-br from-[#0F1B2B] to-[#243852] pt-28 pb-12">
+  <section class="bg-gradient-to-br from-[#1A2332] to-[#243044] pt-28 pb-12">
     <div class="max-w-7xl mx-auto px-4">
-      <nav class="text-sm text-[#F8F6F0]/50 mb-4" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-[#C9A84C]">Home</a>
+      <nav class="text-sm text-white/50 mb-4" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[#D9C9A8]">Home</a>
         <span class="mx-2">/</span>
-        <a href="/communities" class="hover:text-[#C9A84C]">Communities</a>
+        <a href="/communities" class="hover:text-[#D9C9A8]">Communities</a>
         <span class="mx-2">/</span>
-        <span class="text-[#F8F6F0]">{community.name}</span>
+        <span class="text-white">{community.name}</span>
       </nav>
-      <h1 class="text-[#F8F6F0] font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+      <h1 class="text-white font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
         Real Estate in {community.name}
       </h1>
-      <p class="text-[#F8F6F0]/70 max-w-3xl text-lg leading-relaxed">{community.description}</p>
+      <p class="text-white/70 max-w-3xl text-lg leading-relaxed">{community.description}</p>
     </div>
   </section>
 
   <section class="py-12 px-4 max-w-7xl mx-auto">
     {community.highlights.length > 0 && (
       <div class="mb-12">
-        <h2 class="text-[#0F1B2B] font-serif text-2xl font-bold mb-4">Why {community.name}?</h2>
+        <h2 class="text-[#1A2332] font-serif text-2xl font-bold mb-4">Why {community.name}?</h2>
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {community.highlights.map((h) => (
             <li class="flex items-center gap-2 text-[#4A4A5A]">
-              <svg class="w-5 h-5 text-[#C9A84C] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="w-5 h-5 text-[#D9C9A8] shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
               {h}
@@ -64,7 +64,7 @@ const bizSchema = office ? localBusinessSchema(office) : null;
       </div>
     )}
 
-    <h2 class="text-[#0F1B2B] font-serif text-2xl font-bold mb-6">
+    <h2 class="text-[#1A2332] font-serif text-2xl font-bold mb-6">
       Properties in {community.name} ({communityListings.length})
     </h2>
 
@@ -75,22 +75,24 @@ const bizSchema = office ? localBusinessSchema(office) : null;
             href={`/listings/${listing.slug}`}
             class="group block rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
-            <div class="relative h-56 bg-gradient-to-br from-[#0F1B2B] to-[#1A2A3E] flex items-center justify-center">
-              <span class="text-[#C9A84C] font-serif text-lg font-semibold opacity-50">
+            <div class="relative h-56 bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
+              <span class="text-white/30 font-serif text-lg font-semibold opacity-50">
                 {listing.neighborhood}
               </span>
             </div>
             <div class="p-4">
-              <h3 class="font-serif text-lg font-semibold text-[#0F1B2B] mb-1 group-hover:text-[#C9A84C] transition-colors">
+              <h3 class="font-serif text-base font-semibold text-[#1A2332] mb-1 group-hover:text-[#243044] transition-colors">
                 {listing.title}
               </h3>
-              <p class="text-[#4A4A5A] text-sm mb-3">{listing.neighborhood}, {listing.city}</p>
-              <div class="flex items-center justify-between">
-                <span class="text-[#C9A84C] font-bold">KES {listing.price.toLocaleString("en-KE")}</span>
-                <span class="text-xs text-[#4A4A5A]">
-                  {listing.bedrooms > 0 ? `${listing.bedrooms} bed` : "Commercial"} &middot; {listing.bathrooms} bath &middot; {listing.sqm} sqm
-                </span>
+              <p class="text-[#4A4A5A] text-xs mb-3">{listing.neighborhood}, {listing.city}</p>
+              <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
+                <span>{listing.bedrooms > 0 ? `${listing.bedrooms} bed` : "Commercial"}</span>
+                <span>&middot; {listing.bathrooms} bath</span>
+                <span>&middot; {listing.sqm} sqm</span>
               </div>
+              <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">
+                KES {listing.price.toLocaleString("en-KE")}
+              </span>
             </div>
           </a>
         ))}
