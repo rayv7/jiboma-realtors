@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { generatePlaceholderImage } from "../../lib/utils";
 import { breadcrumbSchema } from "../../lib/schema";
+import ImageGallery from "../../components/react/ImageGallery.tsx";
 
 export async function getStaticPaths() {
   const listings = (await import("../../data/listings.json")).default;
@@ -12,23 +13,57 @@ export async function getStaticPaths() {
 }
 
 const { listing } = Astro.props;
+const location = listing.county || `${listing.neighborhood}, ${listing.city}`;
 const schema = breadcrumbSchema([
   { name: "Home", url: "https://jibomarealtors.co.ke/" },
   { name: "Listings", url: "https://jibomarealtors.co.ke/listings" },
   { name: listing.title, url: `https://jibomarealtors.co.ke/listings/${listing.slug}` },
 ]);
-const listingSchema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateListing",
-  name: listing.title,
-  url: `https://jibomarealtors.co.ke/listings/${listing.slug}`,
-  description: listing.description,
-  numberOfRooms: listing.bedrooms,
-  numberOfBathroomsTotal: listing.bathrooms,
-  floorSize: { "@type": "QuantitativeValue", value: listing.sqm, unitCode: "MTK" },
-  offers: { "@type": "Offer", price: listing.price, priceCurrency: "KES", availability: "https://schema.org/InStock" },
-  address: { "@type": "PostalAddress", addressLocality: listing.city, addressRegion: listing.neighborhood, addressCountry: "KE" },
-};
+const isLand = listing.propertyType === "Land";
+const listingSchema = isLand
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: listing.title,
+      url: `https://jibomarealtors.co.ke/listings/${listing.slug}`,
+      description: listing.description,
+      image: listing.images[0],
+      offers: {
+        "@type": "Offer",
+        price: listing.price,
+        priceCurrency: "KES",
+        availability: "https://schema.org/InStock",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: listing.county || listing.city,
+        addressRegion: listing.neighborhood,
+        addressCountry: "KE",
+      },
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      name: listing.title,
+      url: `https://jibomarealtors.co.ke/listings/${listing.slug}`,
+      description: listing.description,
+      image: listing.images[0],
+      numberOfRooms: listing.bedrooms,
+      numberOfBathroomsTotal: listing.bathrooms,
+      floorSize: { "@type": "QuantitativeValue", value: listing.sqm, unitCode: "MTK" },
+      offers: {
+        "@type": "Offer",
+        price: listing.price,
+        priceCurrency: "KES",
+        availability: "https://schema.org/InStock",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: listing.city,
+        addressRegion: listing.neighborhood,
+        addressCountry: "KE",
+      },
+    };
 ---
 
 <BaseLayout
@@ -52,12 +87,17 @@ const listingSchema = {
   </nav>
 
   <!-- Hero -->
-  <section class="relative h-[50vh] md:h-[60vh] bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-end">
+  <section class="relative h-[50vh] md:h-[60vh] flex items-end overflow-hidden">
+    {listing.images[0] ? (
+      <img src={listing.images[0]} alt={listing.title} class="absolute inset-0 w-full h-full object-cover" />
+    ) : (
+      <div class="absolute inset-0 bg-gradient-to-br from-[#1A2332] to-[#243044]" />
+    )}
     <div class="absolute inset-0 bg-gradient-to-t from-[#1A2332]/80 via-transparent to-transparent" />
     <div class="relative z-10 max-w-7xl mx-auto px-4 pb-10 w-full">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <p class="text-[#D9C9A8] text-sm font-semibold mb-1">{listing.neighborhood}, {listing.city}</p>
+          <p class="text-[#D9C9A8] text-sm font-semibold mb-1">{listing.neighborhood}{listing.county ? `, ${listing.county}` : `, ${listing.city}`}</p>
           <h1 class="text-white font-serif text-3xl md:text-4xl lg:text-5xl font-bold">{listing.title}</h1>
         </div>
         <div class="text-right">
@@ -77,20 +117,44 @@ const listingSchema = {
         <h2 class="text-[#1A2332] font-serif text-2xl font-bold mb-4">About This Property</h2>
         <p class="text-[#4A4A5A] leading-relaxed mb-8">{listing.description}</p>
 
-        <div class="grid grid-cols-3 gap-6 p-6 bg-white rounded-2xl shadow-sm">
-          <div class="text-center">
-            <p class="text-2xl font-bold text-[#1A2332]">{listing.bedrooms || "-"}</p>
-            <p class="text-sm text-[#4A4A5A]">Bedrooms</p>
+        {isLand ? (
+          <div class="grid grid-cols-3 gap-6 p-6 bg-white rounded-2xl shadow-sm mb-10">
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.acres} acres</p>
+              <p class="text-sm text-[#4A4A5A]">Plot Size</p>
+            </div>
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.sqm?.toLocaleString()}</p>
+              <p class="text-sm text-[#4A4A5A]">Sq. Meters</p>
+            </div>
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.landmark}</p>
+              <p class="text-sm text-[#4A4A5A]">Nearest Landmark</p>
+            </div>
           </div>
-          <div class="text-center">
-            <p class="text-2xl font-bold text-[#1A2332]">{listing.bathrooms}</p>
-            <p class="text-sm text-[#4A4A5A]">Bathrooms</p>
+        ) : (
+          <div class="grid grid-cols-3 gap-6 p-6 bg-white rounded-2xl shadow-sm mb-10">
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.bedrooms || "-"}</p>
+              <p class="text-sm text-[#4A4A5A]">Bedrooms</p>
+            </div>
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.bathrooms}</p>
+              <p class="text-sm text-[#4A4A5A]">Bathrooms</p>
+            </div>
+            <div class="text-center">
+              <p class="text-2xl font-bold text-[#1A2332]">{listing.sqm?.toLocaleString()}</p>
+              <p class="text-sm text-[#4A4A5A]">Sq. Meters</p>
+            </div>
           </div>
-          <div class="text-center">
-            <p class="text-2xl font-bold text-[#1A2332]">{listing.sqm}</p>
-            <p class="text-sm text-[#4A4A5A]">Sq. Meters</p>
+        )}
+
+        {listing.images.length > 1 && (
+          <div class="mb-10">
+            <h3 class="text-[#1A2332] font-serif text-xl font-bold mb-4">Property Gallery</h3>
+            <ImageGallery client:visible images={listing.images} title={listing.title} />
           </div>
-        </div>
+        )}
       </div>
 
       <div class="lg:col-span-1">

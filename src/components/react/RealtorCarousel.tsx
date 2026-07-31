@@ -70,10 +70,16 @@ export default function RealtorCarousel({ realtors }: RealtorCarouselProps) {
             className="snap-start shrink-0 flex flex-col items-center"
             style={{ width: "200px" }}
           >
-            <div className="w-36 h-36 rounded-full bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center mb-4 shadow-md">
-              <span className="text-white font-serif text-3xl font-bold">
-                {realtor.name.split(" ").map(n => n[0]).join("")}
-              </span>
+            <div className="w-36 h-36 rounded-full mb-4 shadow-md overflow-hidden">
+              {realtor.photo ? (
+                <img src={realtor.photo} alt={realtor.name} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
+                  <span className="text-white font-serif text-3xl font-bold">
+                    {realtor.name.split(" ").map(n => n[0]).join("")}
+                  </span>
+                </div>
+              )}
             </div>
             <h3 className="font-serif text-lg font-semibold text-[#1A2332] text-center">{realtor.name}</h3>
             <p className="text-[#4A4A5A] text-sm text-center">{realtor.role}</p>

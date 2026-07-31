@@ -1,30 +1,162 @@
 ---
 import MobileNav from "../react/MobileNav.tsx";
+
+const { pathname } = Astro.url;
+
+const isActive = (path: string) => {
+  if (path === "/") {
+    return pathname === "/";
+  }
+  return pathname.startsWith(path);
+};
+
+// We use a base style without background colors so the absolute indicator can slide behind them
+const linkClass = "relative z-10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-full transition-colors duration-300";
 ---
 
-<header class="bg-[#F7F5F1] border-b border-[#EDE9DF] sticky top-0 z-50">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
-    <a href="/" class="flex flex-col items-start">
-      <span class="text-[#1A2332] font-serif text-xl font-bold tracking-wide leading-tight">JIBOMA</span>
-      <span class="text-[#4A4A5A] text-[10px] font-sans tracking-[0.2em] uppercase leading-tight">Realtors</span>
-    </a>
-
-    <div class="hidden lg:flex items-center gap-1">
-      <a href="/" class="px-4 py-2 text-sm font-medium text-[#1A2332] bg-[#D9C9A8] rounded-lg transition-colors">Home</a>
-      <a href="/listings" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Property Listings</a>
-      <a href="/about" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">About Us</a>
-      <a href="/communities" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Communities</a>
-      <a href="/services" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Services</a>
-      <a href="/blog" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Blog</a>
-      <a href="/contact" class="px-4 py-2 text-sm font-medium text-[#4A4A5A] hover:text-[#1A2332] hover:bg-[#EDE9DF] rounded-lg transition-colors">Contact Us</a>
-      <a
-        href="/contact"
-        class="ml-4 px-5 py-2.5 bg-[#1A2332] text-white text-sm font-semibold rounded-lg hover:bg-[#243044] transition-colors"
-      >
-        Request Valuation
+<div class="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-4 pb-0 bg-transparent pointer-events-none">
+  <header class="max-w-7xl mx-auto bg-[#F7F5F1]/60 backdrop-blur-md border border-[#EDE9DF] rounded-full shadow-lg pointer-events-auto">
+    <nav class="px-6 flex items-center justify-between h-16 lg:h-20">
+      
+      <!-- Logo Section -->
+      <a href="/" class="flex items-center shrink-0 -my-4">
+        <img 
+          src="/jiboma-logo-nobg.png" 
+          alt="Jiboma Realtors Logo" 
+          class="h-20 sm:h-24 md:h-28 w-auto object-contain scale-100" 
+        />
       </a>
-    </div>
 
-    <MobileNav client:visible />
-  </nav>
-</header>
+      <!-- Center: Navigation Links with Sliding Active Highlight -->
+      <div class="nav-container hidden lg:flex items-center gap-1 bg-[#EDE9DF]/50 p-1.5 rounded-full border border-[#EDE9DF] relative">
+        
+        <!-- The Active Sliding Indicator pill -->
+        <div class="sliding-indicator absolute top-1.5 bottom-1.5 left-1.5 rounded-full bg-[#D9C9A8] transition-all duration-300 ease-out z-0"></div>
+
+        <a 
+          href="/" 
+          data-index="0"
+          class={`${linkClass} ${isActive("/") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Home
+        </a>
+        <a 
+          href="/listings" 
+          data-index="1"
+          class={`${linkClass} ${isActive("/listings") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Listings
+        </a>
+        <a 
+          href="/about" 
+          data-index="2"
+          class={`${linkClass} ${isActive("/about") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          About
+        </a>
+        <a 
+          href="/communities" 
+          data-index="3"
+          class={`${linkClass} ${isActive("/communities") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Communities
+        </a>
+        <a 
+          href="/services" 
+          data-index="4"
+          class={`${linkClass} ${isActive("/services") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Services
+        </a>
+        <a 
+          href="/blog" 
+          data-index="5"
+          class={`${linkClass} ${isActive("/blog") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Blog
+        </a>
+        <a 
+          href="/contact" 
+          data-index="6"
+          class={`${linkClass} ${isActive("/contact") ? "active-tab text-[#1A2332]" : "text-[#4A4A5A] hover:text-[#1A2332]"}`}
+        >
+          Contact
+        </a>
+      </div>
+
+      <!-- Right Action Button -->
+      <div class="hidden lg:flex items-center">
+        <a
+          href="/contact"
+          class="px-6 py-2.5 bg-[#1A2332] text-white hover:bg-[#243044] text-xs font-bold uppercase tracking-wider rounded-full transition-colors duration-300 shadow-sm"
+        >
+          Request Valuation
+        </a>
+      </div>
+
+      <!-- Mobile Navigation Trigger -->
+      <div class="lg:hidden flex items-center">
+        <MobileNav client:visible />
+      </div>
+    </nav>
+  </header>
+</div>
+
+<!-- Dynamic sliding layout styles -->
+<style>
+  /* Base sizing for the indicator card */
+  .sliding-indicator {
+    width: var(--width, 0px);
+    transform: translateX(var(--left, 0px));
+  }
+</style>
+
+<script>
+  // Dynamic positioning script for seamless physics-based slide
+  const setupSlidingNav = () => {
+    const container = document.querySelector('.nav-container');
+    const indicator = document.querySelector('.sliding-indicator') as HTMLElement;
+    const links = document.querySelectorAll('.nav-container a');
+    
+    if (!container || !indicator) return;
+
+    const updateIndicator = (element: HTMLElement) => {
+      const containerRect = container.getBoundingClientRect();
+      const rect = element.getBoundingClientRect();
+      
+      // Calculate offset positions relative to the container parent
+      const left = rect.left - containerRect.left;
+      const width = rect.width;
+
+      indicator.style.setProperty('--left', `${left}px`);
+      indicator.style.setProperty('--width', `${width}px`);
+    };
+
+    // Initialize to the active tab on load
+    const activeTab = document.querySelector('.active-tab') as HTMLElement;
+    if (activeTab) {
+      updateIndicator(activeTab);
+    }
+
+    // Move the sliding pill on hover
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', (e) => {
+        updateIndicator(e.currentTarget as HTMLElement);
+      });
+    });
+
+    // Slide back to the current active tab when mouse leaves the navbar island
+    container.addEventListener('mouseleave', () => {
+      if (activeTab) {
+        updateIndicator(activeTab);
+      } else {
+        // If no active page tab, shrink the indicator out of view
+        indicator.style.setProperty('--width', '0px');
+      }
+    });
+  };
+
+  // Run on initial load and handle view transitions if enabled
+  setupSlidingNav();
+  document.addEventListener('astro:after-swap', setupSlidingNav);
+</script>
