@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { breadcrumbSchema } from "../../lib/schema";
 import listings from "../../data/listings.json";
 
-const locations = [...new Set(listings.map((l) => l.city))];
+const locations = [...new Set(listings.map((l) => l.city || l.county))].filter(Boolean);
 const propertyTypes = [...new Set(listings.map((l) => l.propertyType))];
 
 const locationParam = Astro.url.searchParams.get("location");
@@ -13,7 +13,7 @@ const priceParam = Astro.url.searchParams.get("price");
 let filtered = [...listings];
 
 if (locationParam) {
-  filtered = filtered.filter((l) => l.city === locationParam);
+  filtered = filtered.filter((l) => (l.city || l.county) === locationParam);
 }
 if (typeParam) {
   filtered = filtered.filter((l) => l.propertyType === typeParam);
@@ -32,7 +32,7 @@ if (priceParam) {
   }
 }
 
-const pageSize = 6;
+const pageSize = 9;
 const page = parseInt(Astro.url.searchParams.get("page") || "1");
 const totalPages = Math.ceil(filtered.length / pageSize);
 const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
@@ -127,17 +127,14 @@ const schema = breadcrumbSchema([
               ) : (
                 <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
                   <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2 14v5h20v-5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 14h16"/></svg>
                     {listing.bedrooms > 0 ? `${listing.bedrooms}` : "-"}
                   </span>
                   <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"/></svg>
                     {listing.bathrooms}
                   </span>
-                  <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                    {listing.sqm?.toLocaleString()}
-                  </span>
+                  
                 </div>
               )}
               <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">

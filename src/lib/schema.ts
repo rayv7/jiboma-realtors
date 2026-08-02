@@ -2,13 +2,13 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
-    name: "Jiboma Realtors",
+    name: "Jiboma Realtors Ltd",
     description:
       "Premium real estate agency in Kenya specializing in luxury property sales, rentals, and valuations across Nairobi and Mombasa.",
     url: "https://jibomarealtors.co.ke",
     logo: "https://jibomarealtors.co.ke/favicon.svg",
-    telephone: "+254 XXX XXX XXX",
-    email: "info@jibomarealtors.co.ke",
+    telephone: "+254727585864",
+    email: "jhiza014@gmail.com",
     areaServed: [
       { "@type": "City", name: "Nairobi" },
       { "@type": "City", name: "Mombasa" },

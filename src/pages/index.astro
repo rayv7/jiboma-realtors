@@ -10,7 +10,7 @@ import communities from "../data/communities.json";
 
 const featured = listings.filter((l) => l.featured);
 const plots = listings.filter((l) => l.propertyType === "Land").slice(0, 3);
-const locations = [...new Set(listings.map((l) => l.city))];
+const locations = [...new Set(listings.map((l) => l.city || l.county))].filter(Boolean);
 const propertyTypes = [...new Set(listings.map((l) => l.propertyType))];
 const priceRanges = [
   { label: "Under KES 10M", min: 0, max: 10000000 },
@@ -32,43 +32,66 @@ const orgSchema = organizationSchema();
   <section class="relative min-h-[90vh] flex flex-col bg-[#F7F5F1]">
     <div class="flex-1 flex flex-col lg:flex-row">
       <!-- Left: headline -->
-      <div class="lg:w-2/5 flex flex-col justify-center px-6 sm:px-10 lg:px-14 pt-10 lg:pt-0 pb-8 lg:pb-0 lg:-mt-10">
-        <h1 class="text-[#1A2332] font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+      <div
+        class="lg:w-2/5 flex flex-col justify-center px-6 sm:px-10 lg:px-14 pt-10 lg:pt-0 pb-8 lg:pb-0 lg:-mt-10"
+      >
+        <h1
+          class="text-[#1A2332] font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4"
+        >
           Welcome Home to<br />
           <span class="italic">Exceptional Living.</span>
         </h1>
-        <p class="text-[#4A4A5A] text-base md:text-lg max-w-md mb-8 leading-relaxed">
+        <p
+          class="text-[#4A4A5A] text-base md:text-lg max-w-md mb-8 leading-relaxed"
+        >
           Discover Your Dream Property with Jiboma Realtors.
         </p>
         <p class="text-[#4A4A5A] text-sm tracking-wide mb-6">
-          Curated Luxury Estates &nbsp;|&nbsp; Modern Homes &nbsp;|&nbsp; Exclusive Listings
+          Modern Homes &nbsp;|&nbsp; Residential & Commercial Plots
+          &nbsp;|&nbsp; Exclusive Listings
         </p>
         <a
           href="/listings"
           class="inline-flex items-center self-start px-8 py-3 bg-[#1A2332] text-white font-semibold rounded-lg hover:bg-[#243044] transition-colors text-sm"
         >
           Explore Properties
-          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          <svg
+            class="w-4 h-4 ml-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
         </a>
       </div>
 
       <!-- Right: photo -->
-      <div class="lg:w-3/5 min-h-[40vh] lg:min-h-[90vh] bg-gradient-to-br from-[#1A2332] to-[#243044] relative overflow-hidden">
-        <div class="absolute inset-0 opacity-100">
-          <img src="/Exterior_houseInGigiri.jpeg" alt="Beautiful modern home" class="w-full h-full"/>
-            <rect width="800" height="900" fill="#1A2332"/>
-            <path d="M0 500 Q200 350 400 450 T800 400 L800 900 L0 900 Z" fill="#243044" opacity="0.6"/>
-            <path d="M0 600 Q250 480 500 580 T800 500 L800 900 L0 900 Z" fill="#D9C9A8" opacity="0.08"/>
-          
+      <div
+        class="lg:w-3/5 min-h-[40vh] lg:min-h-[90vh] bg-[#1A2332] relative overflow-hidden"
+      >
+        <img
+          src="/Exterior_houseInGigiri.jpeg"
+          alt="Beautiful modern home"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1A2332]/60 via-transparent to-transparent lg:bg-gradient-to-t lg:from-[#1A2332]/40" />
+        <div
+          class="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-[#F7F5F1] to-transparent"
+        >
         </div>
-        <div class="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-[#F7F5F1] to-transparent" />
       </div>
     </div>
 
     <!-- Search bar - floating at bottom edge -->
-    <div class="relative z-20 -mt-12 sm:-mt-16 px-4 sm:px-6 lg:px-14 pb-8 lg:pb-12 max-w-6xl mx-auto w-full">
+    <div
+      class="relative z-20 -mt-12 sm:-mt-16 px-4 sm:px-6 lg:px-14 pb-8 lg:pb-12 max-w-6xl mx-auto w-full"
+    >
       <SearchBar
         client:idle
         locations={locations}
@@ -81,86 +104,157 @@ const orgSchema = organizationSchema();
   <!-- Featured Listings -->
   <section class="py-20 px-4 max-w-7xl mx-auto">
     <div class="text-center mb-12">
-      <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">Featured Listings</h2>
+      <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">
+        Featured Listings
+      </h2>
       <p class="text-[#4A4A5A] max-w-xl mx-auto">
         Hand-picked luxury properties across Nairobi and Mombasa
       </p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {featured.map((listing, idx) => {
-        const isHighlighted = idx === 0;
-        return (
-          <a
-            href={`/listings/${listing.slug}`}
-            class={`group block rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300 ${isHighlighted ? "lg:col-span-2 lg:row-span-2 relative" : ""}`}
-          >
-            <div class={`relative overflow-hidden ${isHighlighted ? "h-72 lg:h-full min-h-[300px]" : "h-52"}`}>
-              {listing.images[0] ? (
-                <img src={listing.images[0]} alt={listing.title} class="w-full h-full object-cover" />
-              ) : (
-                <div class="w-full h-full bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
-                  <span class="text-white/30 font-serif text-lg font-semibold">
+      {
+        featured.map((listing, idx) => {
+          const isHighlighted = idx === 0;
+          return (
+            <a
+              href={`/listings/${listing.slug}`}
+              class={`group block rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300 ${isHighlighted ? "lg:col-span-2 lg:row-span-2 relative" : ""}`}
+            >
+              <div
+                class={`relative overflow-hidden ${isHighlighted ? "h-72 lg:h-full min-h-[300px]" : "h-52"}`}
+              >
+                {listing.images[0] ? (
+                  <img
+                    src={listing.images[0]}
+                    alt={listing.title}
+                    class="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div class="w-full h-full bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
+                    <span class="text-white/30 font-serif text-lg font-semibold">
+                      {listing.neighborhood}, {listing.city}
+                    </span>
+                  </div>
+                )}
+                <button
+                  class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center hover:bg-white transition-colors z-10"
+                  aria-label="Save property"
+                >
+                  <svg
+                    class="w-4 h-4 text-[#1A2332]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    />
+                  </svg>
+                </button>
+                {isHighlighted && (
+                  <div class="absolute bottom-4 left-4 right-4 glass-search rounded-xl p-4">
+                    <h3 class="text-[#1A2332] font-serif text-lg font-semibold mb-2">
+                      {listing.title}
+                    </h3>
+                    <p class="text-[#4A4A5A] text-xs mb-2">
+                      {listing.neighborhood}, {listing.city}
+                    </p>
+                    <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-2">
+                      <span class="flex items-center gap-1">
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M2 14v5h20v-5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 14h16"
+                          />
+                        </svg>
+                        {listing.bedrooms} Beds
+                      </span>
+                      <span class="flex items-center gap-1">
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"
+                          />
+                        </svg>
+                        {listing.bathrooms} Baths
+                      </span>
+                      
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">
+                      KES {listing.price.toLocaleString("en-KE")}
+                    </span>
+                  </div>
+                )}
+              </div>
+              {!isHighlighted && (
+                <div class="p-4">
+                  <h3 class="font-serif text-base font-semibold text-[#1A2332] mb-1 group-hover:text-[#243044] transition-colors">
+                    {listing.title}
+                  </h3>
+                  <p class="text-[#4A4A5A] text-xs mb-3">
                     {listing.neighborhood}, {listing.city}
-                  </span>
-                </div>
-              )}
-              <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center hover:bg-white transition-colors z-10" aria-label="Save property">
-                <svg class="w-4 h-4 text-[#1A2332]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
-              </button>
-              {isHighlighted && (
-                <div class="absolute bottom-4 left-4 right-4 glass-search rounded-xl p-4">
-                  <h3 class="text-[#1A2332] font-serif text-lg font-semibold mb-2">{listing.title}</h3>
-                  <p class="text-[#4A4A5A] text-xs mb-2">{listing.neighborhood}, {listing.city}</p>
-                  <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-2">
+                  </p>
+                  <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
                     <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                      {listing.bedrooms} Beds
+                      <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M2 14v5h20v-5M4 10V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 14h16"
+                        />
+                      </svg>
+                      {listing.bedrooms}
                     </span>
                     <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                      {listing.bathrooms} Baths
+                      <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1zM6 12V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"
+                        />
+                      </svg>
+                      {listing.bathrooms}
                     </span>
-                    <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                      {listing.sqm} sqm
-                    </span>
+                    
                   </div>
                   <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">
                     KES {listing.price.toLocaleString("en-KE")}
                   </span>
                 </div>
               )}
-            </div>
-            {!isHighlighted && (
-              <div class="p-4">
-                <h3 class="font-serif text-base font-semibold text-[#1A2332] mb-1 group-hover:text-[#243044] transition-colors">
-                  {listing.title}
-                </h3>
-                <p class="text-[#4A4A5A] text-xs mb-3">{listing.neighborhood}, {listing.city}</p>
-                <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
-                  <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    {listing.bedrooms}
-                  </span>
-                  <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    {listing.bathrooms}
-                  </span>
-                  <span class="flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                    {listing.sqm}
-                  </span>
-                </div>
-                <span class="inline-block px-3 py-1 bg-[#00C2D1] text-white text-xs font-bold rounded-md">
-                  KES {listing.price.toLocaleString("en-KE")}
-                </span>
-              </div>
-            )}
-          </a>
-        );
-      })}
+            </a>
+          );
+        })
+      }
     </div>
     <div class="text-center mt-10">
       <a
@@ -168,35 +262,53 @@ const orgSchema = organizationSchema();
         class="inline-flex items-center px-8 py-3 bg-[#1A2332] text-white font-semibold rounded-lg hover:bg-[#243044] transition-colors text-sm"
       >
         View All Properties
-        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        <svg
+          class="w-4 h-4 ml-2"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
         </svg>
       </a>
     </div>
   </section>
 
   <!-- Available Plots -->
-  {plots.length > 0 && (
-    <section class="py-20 bg-[#F7F5F1]">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">Available Plots</h2>
-          <p class="text-[#4A4A5A] max-w-xl mx-auto">
-            Prime land and plots for sale — build your dream home or invest
-          </p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {plots.map((plot) => (
+  {
+    plots.length > 0 && (
+      <section class="py-20 bg-[#F7F5F1]">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center mb-12">
+            <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">
+              Available Plots
+            </h2>
+            <p class="text-[#4A4A5A] max-w-xl mx-auto">
+              Prime land and plots for sale — build your dream home or invest
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {plots.map((plot) => (
               <a
                 href={`/listings/${plot.slug}`}
                 class="group block rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <div class="relative h-52 overflow-hidden">
                   {plot.images[0] ? (
-                    <img src={plot.images[0]} alt={plot.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img
+                      src={plot.images[0]}
+                      alt={plot.title}
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   ) : (
                     <div class="w-full h-full bg-gradient-to-br from-[#1A2332] to-[#243044] flex items-center justify-center">
-                      <span class="text-white/30 font-serif text-lg font-semibold">{plot.neighborhood}</span>
+                      <span class="text-white/30 font-serif text-lg font-semibold">
+                        {plot.neighborhood}
+                      </span>
                     </div>
                   )}
                   <span class="absolute top-3 left-3 px-3 py-1 bg-[#00C2D1]/90 text-white text-xs font-bold rounded-md backdrop-blur-sm">
@@ -208,19 +320,62 @@ const orgSchema = organizationSchema();
                     {plot.title}
                   </h3>
                   <p class="text-[#4A4A5A] text-xs mb-3">
-                    {plot.neighborhood}{plot.county ? `, ${plot.county} County` : `, ${plot.city}`}
+                    {plot.neighborhood}
+                    {plot.county ? `, ${plot.county} County` : `, ${plot.city}`}
                   </p>
                   <div class="flex items-center gap-3 text-xs text-[#4A4A5A] mb-3">
                     <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+                      <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                        />
+                      </svg>
                       {plot.acres} acres
                     </span>
                     <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+                      <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                        />
+                      </svg>
                       {plot.sqm?.toLocaleString()} sqm
                     </span>
                     <span class="flex items-center gap-1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                      <svg
+                        class="w-3.5 h-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
                       {plot.landmark}
                     </span>
                   </div>
@@ -237,20 +392,35 @@ const orgSchema = organizationSchema();
               class="inline-flex items-center px-8 py-3 bg-[#1A2332] text-white font-semibold rounded-lg hover:bg-[#243044] transition-colors text-sm"
             >
               Browse All Plots
-              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              <svg
+                class="w-4 h-4 ml-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
               </svg>
             </a>
           </div>
         </div>
       </section>
-    )}
+    )
+  }
 
   <!-- Meet Our Expert Realtors -->
   <section class="py-20 bg-[#F7F5F1]">
     <div class="max-w-7xl mx-auto px-4">
       <div class="text-center mb-12">
-        <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">Meet Our Expert Realtors</h2>
+        <h2
+          class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3"
+        >
+          Meet Our Expert Realtors
+        </h2>
         <p class="text-[#4A4A5A] max-w-xl mx-auto">
           Experienced professionals dedicated to finding your perfect property
         </p>
@@ -262,8 +432,17 @@ const orgSchema = organizationSchema();
           class="inline-flex items-center px-8 py-3 bg-[#1A2332] text-white font-semibold rounded-full hover:bg-[#243044] transition-colors text-sm"
         >
           View Team
-          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          <svg
+            class="w-4 h-4 ml-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
         </a>
       </div>
@@ -273,38 +452,65 @@ const orgSchema = organizationSchema();
   <!-- Our Distinctive Communities -->
   <section class="py-20 px-4 max-w-7xl mx-auto">
     <div class="text-center mb-12">
-      <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">Our Distinctive Communities</h2>
+      <h2 class="text-[#1A2332] font-serif text-3xl md:text-4xl font-bold mb-3">
+        Our Distinctive Communities
+      </h2>
       <p class="text-[#4A4A5A] max-w-xl mx-auto">
         Explore our featured markets across Kenya
       </p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {communities.map((community) => {
-        const communityListings = listings.filter((l) => community.listingIds.includes(l.id));
-        const priceRange = communityListings.length
-          ? `KES ${Math.min(...communityListings.map((l) => l.price)).toLocaleString("en-KE")} - KES ${Math.max(...communityListings.map((l) => l.price)).toLocaleString("en-KE")}`
-          : "";
-        return (
-          <a
-            href={`/communities/${community.slug}`}
-            class="group relative rounded-xl overflow-hidden h-72"
-          >
-            {community.heroImage ? (
-              <img src={community.heroImage} alt={community.name} class="absolute inset-0 w-full h-full object-cover" />
-            ) : (
-              <div class="absolute inset-0 bg-gradient-to-br from-[#1A2332] to-[#243044]" />
-            )}
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1A2332]/90 via-[#1A2332]/30 to-transparent" />
-            <div class="absolute bottom-4 left-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-[#D9C9A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span class="text-white font-serif text-lg font-semibold">{community.name}</span>
-            </div>
-          </a>
-        );
-      })}
+      {
+        communities.map((community) => {
+          const communityListings = listings.filter((l) =>
+            community.listingIds.includes(l.id),
+          );
+          const priceRange = communityListings.length
+            ? `KES ${Math.min(...communityListings.map((l) => l.price)).toLocaleString("en-KE")} - KES ${Math.max(...communityListings.map((l) => l.price)).toLocaleString("en-KE")}`
+            : "";
+          return (
+            <a
+              href={`/communities/${community.slug}`}
+              class="group relative rounded-xl overflow-hidden h-72"
+            >
+              {community.heroImage ? (
+                <img
+                  src={community.heroImage}
+                  alt={community.name}
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div class="absolute inset-0 bg-gradient-to-br from-[#1A2332] to-[#243044]" />
+              )}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1A2332]/90 via-[#1A2332]/30 to-transparent" />
+              <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-[#D9C9A8]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span class="text-white font-serif text-lg font-semibold">
+                  {community.name}
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
     </div>
   </section>
 
@@ -315,7 +521,8 @@ const orgSchema = organizationSchema();
         Ready to Find Your Dream Property?
       </h2>
       <p class="text-white/70 text-lg mb-8 max-w-2xl mx-auto">
-        Schedule a viewing or request a free property valuation today. Our team is ready to help.
+        Schedule a viewing or request a free property valuation today. Our team
+        is ready to help.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
